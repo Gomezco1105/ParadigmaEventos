@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestion de Calificaciones</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="app">
+    <header class="hero">
+        <p class="eyebrow">Paradigma orientado a eventos</p>
+        <h1>Gestion simple de calificaciones</h1>
+        <p class="subtitle">Registra estudiantes y ejecuta acciones mediante clics, busqueda y seleccion.</p>
+    </header>
+
+    <section class="grid">
+        <section class="panel">
+            <h2>Registrar estudiante</h2>
+            <form id="student-form" class="form">
+                <label>
+                    <span>Nombre</span>
+                    <input id="name" name="name" type="text" placeholder="Ej. Laura" maxlength="60" required>
+                </label>
+
+                <label>
+                    <span>Nota final</span>
+                    <input id="grade" name="grade" type="number" min="0" max="5" step="0.1" placeholder="0.0 - 5.0" required>
+                </label>
+
+                <button type="submit">Registrar</button>
+            </form>
+            <p id="form-message" class="message" aria-live="polite"></p>
+        </section>
+
+        <section class="panel">
+            <h2>Acciones</h2>
+            <div class="actions">
+                <button id="average-btn" type="button">Calcular promedio</button>
+                <button id="top-btn" type="button">Mayor nota</button>
+                <button id="approved-btn" type="button">Ver aprobados</button>
+            </div>
+            <div id="summary" class="result-box" aria-live="polite">
+                Aun no hay resultados para mostrar.
+            </div>
+        </section>
+    </section>
+
+    <section class="grid">
+        <section class="panel">
+            <div class="section-head">
+                <h2>Listado de estudiantes</h2>
+                <label class="search">
+                    <span>Buscar por nombre</span>
+                    <input id="search-input" type="search" placeholder="Escribe para filtrar">
+                </label>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Nombre</th>
+                        <th>Nota</th>
+                    </tr>
+                    </thead>
+                    <tbody id="student-table-body"></tbody>
+                </table>
+            </div>
+
+            <p id="list-empty" class="empty-state">No hay estudiantes registrados.</p>
+        </section>
+
+        <section class="panel">
+            <h2>Detalle del estudiante</h2>
+            <div id="selected-student" class="result-box">
+                Selecciona un estudiante del listado.
+            </div>
+
+            <h2 class="subheading">Estudiantes aprobados</h2>
+            <ul id="approved-list" class="approved-list">
+                <li>No hay estudiantes aprobados.</li>
+            </ul>
+        </section>
+    </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
